@@ -91,15 +91,15 @@ A Unity project to facilitate the creation of custom maps for Gorilla Tag.
 * [Playing Your Map](#playing-your-map)
 
 ## Setup
-This project is made with Unity version 6000.1.9f1. Higher or lower Unity versions may not work properly, so make sure 
+This project is made with Unity version 6000.2.9f1. Higher or lower Unity versions may not work properly, so make sure 
 to download it from the [Unity Archive](https://unity3d.com/get-unity/download/archive) if you don't have it already. 
 It's recommended to use Unity Hub to make managing versions easier.
 
-**MAKE SURE TO ADD ANDROID BUILD SUPPORT TO YOUR UNITY 6000.1.9f1 INSTALLATION!** This is needed to make sure your 
+**MAKE SURE TO ADD ANDROID BUILD SUPPORT TO YOUR UNITY 6000.2.9f1 INSTALLATION!** This is needed to make sure your 
 bundles properly support the Quest. Instructions can be found here: 
 https://docs.unity3d.com/Manual/android-sdksetup.html
 
-If you're developing on a Linux or Mac OS **MAKE SURE TO ADD WINDOWS BUILD STUPPORT TO YOUR UNITY 6000.1.9f1 INSTALLATION!** 
+If you're developing on a Linux or Mac OS **MAKE SURE TO ADD WINDOWS BUILD STUPPORT TO YOUR UNITY 6000.2.9f1 INSTALLATION!** 
 This is needed to make sure your bundles properly support Steam and Meta PC builds.
 
 ## Functionality Overview Map
