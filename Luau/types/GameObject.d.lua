@@ -1,61 +1,61 @@
-declare class GameObject
-	position: Vec3
-	rotation: Quat
-	scale: Vec3
-	function setCollision (self, enabled: boolean): nil
-	function setVisibility (self, enabled: boolean): nil 
-	function setActive (self, enabled: boolean): nil
-	function setText (self, text: string): nil 
-	function onTouched (self, callback: ()->nil) : nil
-	function getVelocity (self) : Vec3
-	function setVelocity (self, velocity: Vec3) : nil
-	function setColor (self, color: Vec3) : nil -- rgb
-	function clone (self) : GameObject
-	function findChild (self, name: string) : GameObject
-	function destroy (self) : nil
-	function findComponent (self, component: string) : any
-end
+export type GameObject = {
+	position: Vec3,
+	rotation: Quat,
+	scale: Vec3,
+
+	setCollision: (self: GameObject, enabled: boolean) -> (),
+	setVisibility: (self: GameObject, enabled: boolean) -> (),
+	setActive: (self: GameObject, enabled: boolean) -> (),
+	setText: (self: GameObject, text: string) -> (),
+	onTouched: (self: GameObject, callback: () -> ()) -> (),
+	getVelocity: (self: GameObject) -> Vec3,
+	setVelocity: (self: GameObject, velocity: Vec3) -> (),
+	setColor: (self: GameObject, color: Vec3) -> (), -- rgb
+	clone: (self: GameObject) -> GameObject,
+	findChild: (self: GameObject, name: string) -> GameObject,
+	destroy: (self: GameObject) -> (),
+	findComponent: (self: GameObject, component: string) -> any,
+}
 
 declare GameObject: {
 	--- Find a GameObject using its name
 	findGameObject: (name: string) -> GameObject,
 }
 
-declare class rayHit
-	distance : number
-	point : Vec3
-	normal : Vec3
-	object : GameObject -- Can Be nil
-	player : Player -- Can Be nil
-end
+export type rayHit = {
+	distance: number,
+	point: Vec3,
+	normal: Vec3,
+	object: GameObject?, -- Can be nil
+	player: Player?, -- Can be nil
+}
 
-declare function rayCast(position: Vec3, direction: Vec3) : rayHit -- Can Be nil
+declare function rayCast(position: Vec3, direction: Vec3): rayHit?
 
-declare class ParticleSystem
-	function play(self) : nil
-	function stop(self) : nil
-	function clear(self) : nil
+export type ParticleSystem = {
+	play: (self: ParticleSystem) -> (),
+	stop: (self: ParticleSystem) -> (),
+	clear: (self: ParticleSystem) -> (),
+}
 
-end
+export type AudioSource = {
+	play: (self: AudioSource) -> (),
+	setVolume: (self: AudioSource, volume: number) -> (),
+	setLoop: (self: AudioSource, loop: boolean) -> (),
+	setPitch: (self: AudioSource, pitch: number) -> (),
+	setMinDistance: (self: AudioSource, distance: number) -> (),
+	setMaxDistance: (self: AudioSource, distance: number) -> (),
+}
 
-declare class AudioSource
-	function play(self) : nil
-	function setVolume(self, volume: number) : nil
-	function setLoop(self, loop: boolean) : nil
-	function setPitch(self, pitch: number) : nil
-	function setMinDistance(self, distance: number) : nil
-	function setMaxDistance(self, distance: number) : nil
-end
+export type Light = {
+	setColor: (self: Light, color: Vec3) -> (),
+	setIntensity: (self: Light, intensity: number) -> (),
+	setRange: (self: Light, distance: number) -> (),
+}
 
-declare class Light
-	function setColor(self, color: Vec3) : nil
-	function setIntensity(self, intensity: number) : nil
-	function setRange(self, distance: number) : nil
-end
-
-declare class Animator
-	function setSpeed(self, speed: number) : nil
-	function startPlayback(self) : nil
-	function stopPlayback(self) : nil
-	function reset(self) : nil
-end
+export type Animator = {
+	setSpeed: (self: Animator, speed: number) -> (),
+	startPlayback: (self: Animator) -> (),
+	stopPlayback: (self: Animator) -> (),
+	reset: (self: Animator) -> (),
+}
