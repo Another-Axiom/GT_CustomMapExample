@@ -1,46 +1,58 @@
---- Log a message to the console using the default log level.
-declare function print(message: any): ()
+-- Forward declaration of Quat and Vec3
+export type Quat = {
+	x: number,
+	y: number,
+	z: number,
+	w: number,
 
-declare class Vec3
-	x: number
-	y: number
-	z: number
-	function __mul (self, rhr: number): Vec3
-	function __add (self, rhr: Vec3): Vec3
-	function __sub (self, rhr: Vec3): Vec3
-	function __div (self, rhr: number): Vec3
-	function __unm (self, rhr: Vec3): Vec3
-	function __len (self, rhr: Vec3): Vec3
+	__mul: (self: Quat, rhr: Quat) -> Quat,
+	__eq: (self: Quat, rhr: Quat) -> boolean,
+	__tostring: (self: Quat) -> string,
 
-	function __eq (self, rhr: Vec3): boolean
-	function __tostring (self): string
+	--- Convert a Quaternion into floating-point Euler angles (in degrees).
+	euler: (self: Quat) -> Vec3,
+	--- Get the up direction (Y axis) after it has been rotated by this Quaternion.
+	getUpVector: (self: Quat) -> Vec3,
+}
 
+export type Vec3 = {
+	x: number,
+	y: number,
+	z: number,
+
+	__mul: (self: Vec3, rhr: number) -> Vec3,
+	__add: (self: Vec3, rhr: Vec3) -> Vec3,
+	__sub: (self: Vec3, rhr: Vec3) -> Vec3,
+	__div: (self: Vec3, rhr: number) -> Vec3,
+	__unm: (self: Vec3) -> Vec3,
+	__len: (self: Vec3) -> number,
+	__eq: (self: Vec3, rhr: Vec3) -> boolean,
+	__tostring: (self: Vec3) -> string,
 
 	--- Dot product of two vectors
-	function dot (self, rhr: Vec3): number
+	dot: (self: Vec3, rhr: Vec3) -> number,
 	--- Cross product of two vectors
-	function cross (self, rhr: Vec3): Vec3
+	cross: (self: Vec3, rhr: Vec3) -> Vec3,
 
 	--- Project self onto rhr
-	function projectOnTo (self, rhr: Vec3): Vec3
+	projectOnTo: (self: Vec3, rhr: Vec3) -> Vec3,
 	--- Magnitude of the vector
-	function length (self): number
+	length: (self: Vec3) -> number,
 	--- Squared magnitude of the vector
-	function squaredLength (self): number
+	squaredLength: (self: Vec3) -> number,
 	--- Creates a unit vector of length 1
-	function normalize (self): Vec3
+	normalize: (self: Vec3) -> Vec3,
 	--- Returns a unit length copy of the vector
-	function getSafeNormal (self): Vec3
+	getSafeNormal: (self: Vec3) -> Vec3,
 	--- Linearly interpolate between self and other by 0 <= t <= 1
-	function lerp(self, other: Vec3, t: number): Vec3
+	lerp: (self: Vec3, other: Vec3, t: number) -> Vec3,
 	--- Distance between self and other
-	function distance(self, other: Vec3): number
-	
-end
+	distance: (self: Vec3, other: Vec3) -> number,
+}
 
 declare Vec3: {
 	--- Construct a new vector (x,y,z)
-	new: (x:number, y: number, z: number) -> Vec3,
+	new: (x: number, y: number, z: number) -> Vec3,
 	--- Calculate the dot product of two vectors.
 	dot: (lhs: Vec3, rhs: Vec3) -> number,
 	--- Calculate the cross product of two vectors.
@@ -53,47 +65,31 @@ declare Vec3: {
 	nearlyEqual: (a: Vec3, b: Vec3, t: number) -> boolean,
 }
 
-declare class Quat
-	x: number
-	y: number
-	z: number
-	w: number
-	function __mul (self, rhr: Quat): Quat
-	function __eq (self, rhr: Quat): boolean
-	function __tostring (self): string
-
-	--- Convert a Quaternion into floating-point Euler angles (in degrees).
-	function euler (self): Vec3
-	--- Get the up direction (Y axis) after it has been rotated by this Quaternion.
-	function getUpVector (self): Vec3
-end
-
 --- Quaternions
 declare Quat: {
 	--- Construct a new quaternion (x,y,z,w)
 	new: (x: number, y: number, z: number, w: number) -> Quat,
 	--- Convert a (roll, pitch, yaw) to a quaternion
 	fromEuler: (roll: number, pitch: number, yaw: number) -> Quat,
-	--- Create a quaternion from a foward direction, with global up as the reference up
+	--- Create a quaternion from a forward direction, with global up as the reference up
 	fromDirection: (direction: Vec3) -> Quat,
 }
 
-declare class RState
-    isQuest : boolean
-    fps : number
-    isPrivate : boolean
-    code : string
-end
+export type RState = {
+	isQuest: boolean,
+	fps: number,
+	isPrivate: boolean,
+	code: string,
+}
 
-declare Room : RState
-
+declare Room: RState
 declare InRoom: boolean
 
-declare function emitEvent(eventName: string, data: {any}) : () -- Emits event to other players only
+--- Log a message to the console using the default log level.
+declare function print(message: any)
 
-declare function playSound(idx: number, position: Vec3, vol: number) : () -- Plays a sound at the given position
-declare function startVibration(leftHand: boolean, strength: number, duration: number) : ()
-
-declare function dataSave(data: {any}) : ()
-declare function dataLoad() : {any}
-
+declare function emitEvent(eventName: string, data: {any}) -- Emits event to other players only
+declare function playSound(idx: number, position: Vec3, vol: number) -- Plays a sound at the given position
+declare function startVibration(leftHand: boolean, strength: number, duration: number)
+declare function dataSave(data: {any})
+declare function dataLoad(): {any}

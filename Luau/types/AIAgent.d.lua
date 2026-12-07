@@ -1,20 +1,20 @@
-declare class AIAgent -- Read only
-    entityID : number 
-    agentPosition : Vec3
-    agentRotation : Quat
+export type AIAgent = {
+	entityID: number,
+	agentPosition: Vec3,
+	agentRotation: Quat,
 
-    function __toString (self) : string
-    function setDestination (self, destination: Vec3)
-    function destroyAgent (self)
-    function playAgentAnimation (self, animationStateName: string)
-    function getTargetPlayer(self) : number
-    function setTargetPlayer(self, playerID: number)
-end
-
-declare AIAgent : {
-    getAIAgentByEntityID : (id: number) -> AIAgent,
-    findPrePlacedAIAgentByID : (id: number) -> AIAgent,
-    spawnAIAgent : (agentTypeID: number, position: Vec3, rotation: Quat) -> AIAgent,
+	__toString: (self: AIAgent) -> string,
+	setDestination: (self: AIAgent, destination: Vec3) -> (),
+	destroyAgent: (self: AIAgent) -> (),
+	playAgentAnimation: (self: AIAgent, animationStateName: string) -> (),
+	getTargetPlayer: (self: AIAgent) -> number,
+	setTargetPlayer: (self: AIAgent, playerID: number) -> (),
 }
 
-declare AIAgents : {AIAgent}
+declare AIAgent: {
+	getAIAgentByEntityID: (id: number) -> AIAgent,
+	findPrePlacedAIAgentByID: (id: number) -> AIAgent,
+	spawnAIAgent: (agentTypeID: number, position: Vec3, rotation: Quat) -> AIAgent,
+}
+
+declare AIAgents: {AIAgent}
